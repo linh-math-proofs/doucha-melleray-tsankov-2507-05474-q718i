@@ -1,0 +1,41 @@
+name = "attempt_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "GroupK", "ThompsonSFT", "ThompsonV", "ThompsonVBase", "ThompsonVGen", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "GroupK"
+roots = ["GroupK"]
+
+[[lean_lib]]
+name = "ThompsonSFT"
+roots = ["ThompsonSFT"]
+
+[[lean_lib]]
+name = "ThompsonV"
+roots = ["ThompsonV"]
+
+[[lean_lib]]
+name = "ThompsonVBase"
+roots = ["ThompsonVBase"]
+
+[[lean_lib]]
+name = "ThompsonVGen"
+roots = ["ThompsonVGen"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
