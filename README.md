@@ -4,7 +4,7 @@
 **Source Problem:** [arXiv:2507.05474](https://arxiv.org/abs/2507.05474)  
 **Read:** [Overview](proof-overview.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-In Dense and comeager conjugacy classes in zero-dimensional dynamics (arXiv:\allowbreak 2507.05474, Section 7.3), Doucha, Melleray, and Tsankov asked in Question 7.18(i) (restated as Question 1 in Salo, arXiv:\allowbreak 2507.06599) whether there exists a countable non-finitely generated group admitting a non-trivial minimal subshift of finite type. We answer this question affirmatively by constructing a non-trivial minimal binary subshift of fin
+In Dense and comeager conjugacy classes in zero-dimensional dynamics (arXiv:2507.05474, Section 7.3), Doucha, Melleray, and Tsankov asked in Question 7.18(i) (restated as Question 1 in Salo, arXiv:2507.06599) whether there exists a countable non-finitely generated group admitting a non-trivial minimal subshift of finite type. We answer this question affirmatively by constructing a non-trivial minimal binary subshift of finite type on a countable, non-finitely generated semidirect product.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
