@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "A Non-Trivial Minimal Subshift of Finite Type on a Non-Finitely Generated Group"
-  description: "In Dense and comeager conjugacy classes in zero-dimensional dynamics (arXiv:2507.05474, Section 7.3), Doucha, Melleray, and Tsankov asked in Question 7.18(i) (restated as Question 1 in Salo, arXiv:2507.06599) whether there exists a countable non-finitely generated group admitting a non-trivial minimal subshift of finite type. We answer this question affirmatively by constructing a non-trivial minimal binary subshift of finite type on a countable, non-finitely generated semidirect product."
+  name: "A Minimal Subshift of Finite Type on a Non-Finitely Generated Group"
+  description: "We answer positively Question 7.18(i) of Doucha, Melleray, and Tsankov (arXiv:2507.05474v2) and Question 1 of Salo (arXiv:2507.06599) by constructing a countable non-finitely generated group G admitting a non-trivial minimal subshift of finite type X ⊆ 0, 1^G over the discrete binary alphabet. Bypassing simulation theory, we first realize the natural Cantor action of Richard Thompson's group V directly as a binary V-SFT X_V using the finite generation of Stab_V([0]) ≅ V × V and three local Boolean-homomorphism rules. We then construct a countable non-finitely generated ping-pong subgroup D ≤ V with a wandering cylinder U_0 and a finitely generated D-shift-invariant subgroup K ≤ V^D containing ⨁_d ∈ D V_d via a single-coordinate commutator impulse and simplicity of V. Splitting off V_1_D yields a finitely generated kernel N_1 = ker(ev_1_D : K ↠ V), so pulling X_V back to K and co-inducing to G = K ⋊ D produces a non-trivial binary G-SFT X ≅ Ω^D on which even the K-subaction is minimal. The main result is formally verified in Lean using only standard axioms."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -11,32 +11,35 @@ project:
     - "Linh V. H. Le"
 
 classification:
-  arxiv: ["math.DS", "math.GR"]
-  msc2020: ["37B10", "20F65"]
+  arxiv: ["math.DS", "math.GR", "math.LO"]
+  msc2020: ["37B10", "37B05", "20F65", "20E32"]
 
 sources:
-  - title: "A Non-Trivial Minimal Subshift of Finite Type on a Non-Finitely Generated Group"
+  - title: "A Minimal Subshift of Finite Type on a Non-Finitely Generated Group"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i"
     type: "original-proof"
-    location: "https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/blob/main/NOTE.pdf"
+    location: "https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/blob/main/RESEARCH_NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
     license: "Apache-2.0"
   - title: "Dense and comeager conjugacy classes in zero-dimensional dynamics"
-    authors: ["Michal Doucha", "Julien Melleray", "Todor Tsankov"]
+    authors:
+      - "Michal Doucha"
+      - "Julien Melleray"
+      - "Todor Tsankov"
     id: "arxiv:2507.05474"
     type: "paper"
     location: "https://arxiv.org/abs/2507.05474"
     relationship: "background"
-    note: "Poses Question 7.18(i)."
+    note: "Poses Question 7.18(i) (Section 7.3, p. 31), restated as Question 1 in Ville Salo, Minimal sofic shift on a group that is not finitely-generated (arXiv:2507.06599, Section 1, p. 1)."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  scope: "Verifies the full positive resolution of Question 7.18(i) (DMT2507.answer = true, DMT2507.ExistsNonFGMinimalSFT): exhibits a countable non-finitely generated group G = K ⋊ D (in Type 0), the discrete binary alphabet Bool, and a non-trivial minimal G-SFT X_G : Set (G → Bool), using only standard axioms ({propext, Quot.sound, Classical.choice}) and zero external black-box axioms (including self-contained Lean proofs of finite generation and normal generation of Thompson's group V)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,34 +51,34 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: "The proof is purely mathematical and requires no computer search. A standalone Python script independently checks the explicit prefix-code bijections, ping-pong disjointness, and conjugate factorizations used in the Lean construction. Lean independently verifies DMT2507.main_target using only standard axioms."
 
 fidelity:
-  divergences: "None."
+  divergences: "The Lean formalization proves the exact target theorem DMT2507.ExistsNonFGMinimalSFT (answer = true) over the binary discrete alphabet via the same conceptual pipeline (V-SFT X_V -> pullback K-SFT X_K -> co-induced G-SFT X_G), with three streamlined internal simplifications in the prose RESEARCH_NOTE.pdf compared to the Lean modules: (1) RESEARCH_NOTE.pdf constructs D = ⟨a_n : n ≥ 1⟩ ≤ V directly inside V via conjugates of the involution a_1 = (0, 100)(11, 101) with wandering cylinder U_0 = [0] and sets K = ⟨Δ(V) ∪ Δ̃(V)⟩ ≤ V^D, whereas GroupK.lean takes D = ker(χ : F_2 → ℤ) ≤ F_2, embeds F_2 ↪ V via explicit ping-pong generators α_pp, β_pp with wandering cylinder U_0 = [000], uses transpositions v_imp = (00000, 00001) and u_imp = (00001, 00010), and defines K as the 9-generator subgroup generated by diagConj(S_V) together with constV(α_pp), constV(β_pp), and constV(u_imp); (2) RESEARCH_NOTE.pdf cites classical finite generation and simplicity of Thompson's group V (Higman 1974; Cannon-Floyd-Parry 1996), whereas ThompsonVBase.lean and ThompsonVGen.lean prove both finite generation (closure_SV_eq_top) and normal generation by c_3 = [v_imp, u_imp] (normalClosure_c3_eq_top) from scratch via right-comb binary-tree induction and explicit conjugate factorizations; (3) ThompsonSFT.lean encodes bit 0 as false and defines Φ ξ g = !((g⁻¹ ξ) 0), matching the {0,1}-valued indicator 1_{g([0])}(ξ) under false ↔ 0, true ↔ 1."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Verified against source paper and Lean specification."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "DMT2507"
   statements:
-    - source: "Poses Question 7.18(i)."
+    - source: "A Minimal Subshift of Finite Type on a Non-Finitely Generated Group"
       lean: "DMT2507.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

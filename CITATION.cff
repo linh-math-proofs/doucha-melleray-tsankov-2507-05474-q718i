@@ -1,21 +1,31 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "A Non-Trivial Minimal Subshift of Finite Type on a Non-Finitely Generated Group"
+title: "A Minimal Subshift of Finite Type on a Non-Finitely Generated Group"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "In Dense and comeager conjugacy classes in zero-dimensional dynamics (arXiv:2507.05474, Section 7.3), Doucha, Melleray, and Tsankov asked in Question 7.18(i) (restated as Question 1 in Salo, arXiv:2507.06599) whether there exists a countable non-finitely generated group admitting a non-trivial minimal subshift of finite type. We answer this question affirmatively by constructing a non-trivial minimal binary subshift of finite type on a countable, non-finitely generated semidirect product."
+abstract: "We answer positively Question 7.18(i) of Doucha, Melleray, and Tsankov (arXiv:2507.05474v2) and Question 1 of Salo (arXiv:2507.06599) by constructing a countable non-finitely generated group G admitting a non-trivial minimal subshift of finite type X ⊆ 0, 1^G over the discrete binary alphabet. Bypassing simulation theory, we first realize the natural Cantor action of Richard Thompson's group V directly as a binary V-SFT X_V using the finite generation of Stab_V([0]) ≅ V × V and three local Boolean-homomorphism rules. We then construct a countable non-finitely generated ping-pong subgroup D ≤ V with a wandering cylinder U_0 and a finitely generated D-shift-invariant subgroup K ≤ V^D containing ⨁_d ∈ D V_d via a single-coordinate commutator impulse and simplicity of V. Splitting off V_1_D yields a finitely generated kernel N_1 = ker(ev_1_D : K ↠ V), so pulling X_V back to K and co-inducing to G = K ⋊ D produces a non-trivial binary G-SFT X ≅ Ω^D on which even the K-subaction is minimal. The main result is formally verified in Lean using only standard axioms."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i"
 date-released: "2026-12-11"
+doi: "10.5281/zenodo.24963019"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24963019"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
   - "Lean 4"
   - "Mathlib"
   - "formal verification"
+  - "subshift of finite type"
+  - "minimal subshift"
+  - "non-finitely generated group"
+  - "Thompson's group V"
+  - "co-induction"
 references:
   - type: article
     title: "Dense and comeager conjugacy classes in zero-dimensional dynamics"

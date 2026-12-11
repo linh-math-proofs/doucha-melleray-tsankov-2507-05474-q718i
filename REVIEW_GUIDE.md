@@ -1,7 +1,8 @@
-# Review guide: A Non-Trivial Minimal Subshift of Finite Type on a Non-Finitely Generated Group
+# Review guide: A Minimal Subshift of Finite Type on a Non-Finitely Generated Group
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963019](https://doi.org/10.5281/zenodo.24963019)
 - **Source problem:** [arXiv:2507.05474](https://arxiv.org/abs/2507.05474)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `DMT2507.main_target`
 - **Exported answer/definition(s):** `DMT2507.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -134,10 +135,36 @@ end DMT2507
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `DMT2507.shiftLeft` | Left-shift action (g · x)(h) = x(g⁻¹ h) on A^Γ |
+| `DMT2507.cylinder` | Clopen cylinder C_p = {x ∈ A^Γ : x|_F = p} |
+| `DMT2507.IsSubshift` | Non-empty, closed, Γ-invariant subshift X ⊆ A^Γ |
+| `DMT2507.IsMinimalSubshift` | Minimal subshift (contains no proper subshift) |
+| `DMT2507.IsSFT` | Subshift of finite type (Γ-SFT) defined by a finite window F and forbidden patterns P |
+| `DMT2507.ExistsNonFGMinimalSFT` | Theorem 1 / Question 7.18(i) of Doucha-Melleray-Tsankov (existence of a countable non-finitely generated group admitting a non-trivial minimal SFT) |
+| `DMT2507.Cantor` | Cantor space Ω = {0, 1}^ℕ (implemented as ℕ → Bool) |
+| `DMT2507.V` | Thompson's group V ≤ Perm(Ω) |
+| `DMT2507.H₀` | Cylinder stabilizer H_0 = Stab_V([0]) ≅ V × V (Lemma 2(3)) |
+| `DMT2507.Φ` | V-equivariant indicator coding Φ : Ω → {0, 1}^V, Φ(ξ)(g) = 1_{g([0])}(ξ) |
+| `DMT2507.X_V` | Binary V-SFT X_V = Φ(Ω) (Proposition 3, proved in mem_X_V_iff) |
+| `DMT2507.D` | Countable non-finitely generated wandering ping-pong subgroup D (Proposition 4(1); realized as ker(χ : F_2 → ℤ) in Lean, not_fg_D) |
+| `DMT2507.K` | Finitely generated D-shift-invariant subgroup K ≤ V^D containing ⨁_{d ∈ D} V_d (Proposition 4(2)-(3), fg_K and singleDV_mem_K) |
+| `DMT2507.evalOne` | Evaluation homomorphism ev_{1_D} : K ↠ V at the identity coordinate (Proposition 4(4)) |
+| `DMT2507.projN1` | Retraction homomorphism θ : K ↠ N_1 = ker(ev_{1_D}) proving finite generation of N_1 (Proposition 4(4)) |
+| `DMT2507.G` | Countable non-finitely generated semidirect product G = K ⋊_σ D (not_fg_G) |
+| `DMT2507.X_K` | Pullback binary K-SFT X_K = {Φ(ξ) ∘ ev_{1_D} : ξ ∈ Ω} (mem_X_K_iff) |
+| `DMT2507.X_G` | Co-induced binary G-SFT X = {z_ξ : ξ ∈ Ω^D} (mem_X_G_iff, X_G_isSFT, X_G_isMinimalSubshift) |
+| `DMT2507.answer` | Boolean resolution of Question 7.18(i) (true) |
+| `DMT2507.main_target` | Specification target theorem (answer = true ∧ ExistsNonFGMinimalSFT) |
+
+- **Formalized scope:** Verifies the full positive resolution of Question 7.18(i) (DMT2507.answer = true, DMT2507.ExistsNonFGMinimalSFT): exhibits a countable non-finitely generated group G = K ⋊ D (in Type 0), the discrete binary alphabet Bool, and a non-trivial minimal G-SFT X_G : Set (G → Bool), using only standard axioms ({propext, Quot.sound, Classical.choice}) and zero external black-box axioms (including self-contained Lean proofs of finite generation and normal generation of Thompson's group V).
+- **Mechanization boundary:** The entire main result (Theorem 1 / DMT2507.ExistsNonFGMinimalSFT with answer = true) is formally verified in Lean using only standard axioms, including self-contained proofs of finite generation and normal generation of Thompson's group V, non-finite generation of D and G, direct-sum containment ⨁_{d ∈ D} V_d ≤ K, the V-SFT realization X_V = Φ(Ω), the pullback K-SFT X_K, the co-induced G-SFT X_G, and minimality. There are no unformalized auxiliary theorems; only the simplified internal choice of ping-pong subgroup D ≤ V in RESEARCH_NOTE.pdf differs from the Lean subgroup D = ker(χ : F_2 → ℤ), as detailed in lean_divergences.
+- **Statement divergences from source paper:** The Lean formalization proves the exact target theorem DMT2507.ExistsNonFGMinimalSFT (answer = true) over the binary discrete alphabet via the same conceptual pipeline (V-SFT X_V -> pullback K-SFT X_K -> co-induced G-SFT X_G), with three streamlined internal simplifications in the prose RESEARCH_NOTE.pdf compared to the Lean modules: (1) RESEARCH_NOTE.pdf constructs D = ⟨a_n : n ≥ 1⟩ ≤ V directly inside V via conjugates of the involution a_1 = (0, 100)(11, 101) with wandering cylinder U_0 = [0] and sets K = ⟨Δ(V) ∪ Δ̃(V)⟩ ≤ V^D, whereas GroupK.lean takes D = ker(χ : F_2 → ℤ) ≤ F_2, embeds F_2 ↪ V via explicit ping-pong generators α_pp, β_pp with wandering cylinder U_0 = [000], uses transpositions v_imp = (00000, 00001) and u_imp = (00001, 00010), and defines K as the 9-generator subgroup generated by diagConj(S_V) together with constV(α_pp), constV(β_pp), and constV(u_imp); (2) RESEARCH_NOTE.pdf cites classical finite generation and simplicity of Thompson's group V (Higman 1974; Cannon-Floyd-Parry 1996), whereas ThompsonVBase.lean and ThompsonVGen.lean prove both finite generation (closure_SV_eq_top) and normal generation by c_3 = [v_imp, u_imp] (normalClosure_c3_eq_top) from scratch via right-comb binary-tree induction and explicit conjugate factorizations; (3) ThompsonSFT.lean encodes bit 0 as false and defines Φ ξ g = !((g⁻¹ ξ) 0), matching the {0,1}-valued indicator 1_{g([0])}(ξ) under false ↔ 0, true ↔ 1.
 
 ## 3. Proof architecture and module map
+
+Above Defs.lean, the Lean formalization is structured across five modules. ThompsonVBase.lean and ThompsonVGen.lean (re-exported by ThompsonV.lean) construct Thompson's group V ≤ Perm(Cantor), prove finite generation by six explicit prefix-code bijections via right-comb binary-tree induction, establish H_0 = Stab_V([0]) ≅ V × V, and prove normalClosure {c_3} = ⊤ via explicit conjugate factorizations. ThompsonSFT.lean proves 1- and 2-transitivity of V on clopen partitions and establishes X_V = Set.range Φ via Stone-duality finite additivity. GroupK.lean builds the ping-pong embedding F_2 ↪ V with wandering cylinder U_0 = [000], proves D = ker χ is not finitely generated via a ℤ × ℤ wreath action, constructs the finitely generated shift-invariant subgroup K ≤ V^D containing ⨁_{d ∈ D} V_d, deduces finite generation of N_1 = ker evalOne via the retraction projN1, and forms G = K ⋊ D. Finally, Solution.lean defines the pullback K-SFT X_K and co-induced G-SFT X_G, verifies X_G = Set.range z_cfg and dense K-orbits via finite-support products in ⨁_{d ∈ D} V_d, and closes DMT2507.main_target.
 
 Total Lean source: **8 modules** (**4,381 lines**).
 
