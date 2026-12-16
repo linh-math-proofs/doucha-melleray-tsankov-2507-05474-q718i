@@ -1,9 +1,17 @@
 # A Minimal Subshift of Finite Type on a Non-Finitely Generated Group
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963019](https://doi.org/10.5281/zenodo.24963019)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963018](https://doi.org/10.5281/zenodo.24963018)  
 **Source Problem:** [arXiv:2507.05474](https://arxiv.org/abs/2507.05474)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/doucha-melleray-tsankov-2507-05474-q718i/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24963018)
 
 We answer positively Question 7.18(i) of Doucha, Melleray, and Tsankov (arXiv:2507.05474v2) and Question 1 of Salo (arXiv:2507.06599) by constructing a countable non-finitely generated group G admitting a non-trivial minimal subshift of finite type X ⊆ {0, 1}^G over the discrete binary alphabet. Bypassing simulation theory, we first realize the natural Cantor action of Richard Thompson's group V directly as a binary V-SFT X_V using the finite generation of Stab_V([0]) ≅ V × V and three local Boolean-homomorphism rules. We then construct a countable non-finitely generated ping-pong subgroup D ≤ V with a wandering cylinder U_0 and a finitely generated D-shift-invariant subgroup K ≤ V^D containing ⨁_{d ∈ D} V_d via a single-coordinate commutator impulse and simplicity of V. Splitting off V_{1_D} yields a finitely generated kernel N_1 = ker(ev_{1_D} : K ↠ V), so pulling X_V back to K and co-inducing to G = K ⋊ D produces a non-trivial binary G-SFT X ≅ Ω^D on which even the K-subaction is minimal. The main result is formally verified in Lean using only standard axioms.
 
@@ -121,7 +129,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {A Minimal Subshift of Finite Type on a Non-Finitely Generated Group},
   year         = {2026},
-  doi          = {10.5281/zenodo.24963019},
-  url          = {https://doi.org/10.5281/zenodo.24963019}
+  doi          = {10.5281/zenodo.24963018},
+  url          = {https://doi.org/10.5281/zenodo.24963018}
 }
 ```
