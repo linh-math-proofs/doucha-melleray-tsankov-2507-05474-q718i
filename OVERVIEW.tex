@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[
+  pdftitle={Overview: A minimal subshift of finite type on a non-finitely generated group},
+  pdfauthor={Linh V. H. Le},
+  hidelinks
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\ev}{\operatorname{ev}}
+
+\begin{document}
+
+{\Large\bfseries A Minimal Subshift of Finite Type on a Non-Finitely Generated Group}\\[2pt]
+{\normalsize Overview \quad$\cdot$\quad Linh V. H. Le \quad$\cdot$\quad \texttt{vhlinhle@gmail.com}}
+
+\vspace{3pt}\hrule\vspace{7pt}
+
+\textbf{Result.}
+We answer Question~7.18(i) of Doucha, Melleray, and Tsankov (\mbox{\texttt{arXiv:2507.05474v2}}) and Question~1 of Salo (\mbox{\texttt{arXiv:2507.06599}}) affirmatively: \emph{there exists a countable non-finitely generated group $G = K \rtimes_\sigma D$ admitting a non-trivial minimal binary subshift of finite type $X \subseteq \{0,1\}^G$.}
+
+\textbf{Barrier in prior work.}
+Doucha, Melleray, and Tsankov proved that infinite locally finite groups admit only singleton minimal sofic subshifts and ruled out comeager conjugacy classes for non-finitely generated amenable groups. Salo settled Question~7.18(ii) for \emph{sofic} subshifts on $(F_4 \times F_2) \rtimes F_\infty$ by lifting Thompson's group $V$ to $F_2 * F_2$ and invoking the self-simulability theorem of Barbieri, Sablik, and Salo (\mbox{\texttt{arXiv:2104.05141}}). That route stalls before SFTs: the kernel of $F_2 * F_2 \twoheadrightarrow V$ is infinitely generated, and simulation covers carry non-minimal layers.
+
+\textbf{New mechanism.}
+We discard simulation theory and work directly with $V \curvearrowright \Omega = \{0,1\}^{\N}$, importing only classical finite generation and simplicity of $V$ (Higman 1974; Cannon--Floyd--Parry 1996):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item \emph{Direct binary $V$-SFT.} Indicator coding $\Phi(\xi)(g) = \mathbf{1}_{g([0])}(\xi)$ realizes $\Omega$ as a binary $V$-SFT $X_V$. Since $\Stab_V([0]) \cong V \times V$ is finitely generated and $V$ acts transitively on $2$- and $3$-part clopen partitions, three local rules force every valid configuration to induce a $\{0,1\}$-valued Boolean homomorphism on $\B(\Omega)$, hence a unique point of $\Omega$ via Stone duality.
+\item \emph{Impulse and direct-factor splitting.} Conjugating $a_1 = (0,100)(11,101)$ by powers of $x_0 \in V$ ($1 \cdot \eta \mapsto 11 \cdot \eta$) builds a countable non-finitely generated ping-pong subgroup $D = \langle a_n : n \ge 1 \rangle \le V$ with wandering cylinder $U_0 = [0]$. Inside $V^D$ with the left $D$-shift $(\sigma_e \gamma)(d) = \gamma(e^{-1} d)$, the finitely generated $\sigma$-invariant subgroup $K = \langle \Delta(V) \cup \widetilde{\Delta}(V) \rangle$ ($\Delta(h)(d) = h$, $\widetilde{\Delta}(g)(d) = d g d^{-1}$) contains the single-coordinate commutator impulse
+\[
+w_0 = [\widetilde{\Delta}(v), \Delta(u)] = \delta_{1_D}([v, u]) \in K \qquad \bigl(v = (000,001),\; u = (001,010)\bigr).
+\]
+Simplicity of $V$ and $D$-shift-invariance yield $\bigoplus_{d \in D} V_d \le K \le V^D$. Hence $K = V_{1_D} \times N_1$ has finitely generated kernel $N_1 = \ker(\ev_{1_D})$, making the pullback $X_K = \ev_{1_D}^*(X_V)$ a $K$-SFT; co-inducing to $G = K \rtimes_\sigma D$ gives a binary $G$-SFT $X \cong \Omega^D$ with dense $K$-orbits.
+\end{enumerate}
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, inner sep=4.5pt, font=\small},
+  lbl/.style={align=center, font=\scriptsize, above=2pt},
+  arr/.style={-{Stealth[length=5pt]}, thick}
+]
+  \node[box] (V) {$V \curvearrowright \Omega$\\(f.g.\ simple)};
+  \node[box, right=1.35cm of V] (XV) {$X_V \subseteq \{0,1\}^V$\\binary $V$-SFT};
+  \node[box, right=1.45cm of XV] (XK) {$X_K \subseteq \{0,1\}^K$\\pullback $K$-SFT};
+  \node[box, right=2.0cm of XK] (XG) {$X \subseteq \{0,1\}^G$\\minimal $G$-SFT};
+
+  \draw[arr] (V) -- node[lbl] {$\Phi$\\3 rules} (XV);
+  \draw[arr] (XV) -- node[lbl] {$\ev_{1_D}^*$\\$N_1$ f.g.} (XK);
+  \draw[arr] (XK) -- node[lbl] {$\operatorname{CoInd}_K^{K \rtimes D}$} (XG);
+
+  \node[below=6pt of XK.south, anchor=north east, xshift=1.0cm, font=\scriptsize\itshape] {$\bigoplus_{d \in D} V_d \le K = V_{1_D} \times N_1$ via $w_0 = \delta_{1_D}([v,u])$};
+  \node[below=6pt of XG.south, anchor=north, font=\scriptsize\itshape] {$X \cong \Omega^D$, dense $K$-orbits};
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+
+\textbf{Trust boundary.}
+The full proof is purely conceptual, using no computer search and only classical finite generation and simplicity of $V$. Independently, the complete existence theorem (including self-contained proofs of finite generation and normal generation of $V$) is verified in Lean under standard axioms only and archived at \url{https://doi.org/10.5281/zenodo.24963019}. Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-13-000022&version=1}{\texttt{PALOMAR-2026-12-13-000022}}.
+
+\end{document}
